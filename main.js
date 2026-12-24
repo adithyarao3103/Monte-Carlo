@@ -189,19 +189,20 @@ function plot(){
 		type: 'scatter',
 		mode: 'markers',
 		marker: {
-			color: 'rgb(0, 0, 0)',
+			color: '#9b2c1f',
 			size: 10
 		}		
 	};
+	// Plot styled like the rest of the page: no background, red markers, the page's serif type.
 	var layout = {
-		title: 'Magnetization vs Temperature',
-		xaxis: {
-				title: '$T$',
-			},
-			yaxis: {
-				title: '$|m|$',
-			}
-		};
+		title: { text: "Magnetization against temperature", font: { size: 15 } },
+		xaxis: { title: "temperature T", gridcolor: "#d9d3c4", zerolinecolor: "#d9d3c4" },
+		yaxis: { title: "|m|", gridcolor: "#d9d3c4", zerolinecolor: "#d9d3c4" },
+		paper_bgcolor: "rgba(0,0,0,0)",
+		plot_bgcolor: "rgba(0,0,0,0)",
+		font: { family: "Computer Modern Serif, Georgia, serif", color: "#1f1d19" },
+		margin: { l: 50, r: 10, t: 40, b: 45 }
+	};
 	document.getElementById("graph").innerHTML = "";
 	Plotly.newPlot('graph', [data], layout);
 }
